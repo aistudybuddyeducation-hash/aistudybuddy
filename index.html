@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Buddy | Learn Smarter. Achieve More.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="welcome-wrapper">
+        <!-- Round Logo -->
+        <img src="image/logo1.png" alt="AI Study Buddy Logo" class="logo-img">
+
+        <span class="welcome-badge">Welcome to AI Study Buddy</span>
+
+        <h1 class="brand-heading">
+            <span class="brand-ai">AI</span> <span class="brand-rest">Study Buddy</span>
+        </h1>
+
+        <!-- Purple Curved Underline matching your design -->
+        <svg class="curve-line" viewBox="0 0 240 14" fill="none">
+            <path d="M6 11 C 75 2, 165 2, 234 11" stroke="#a855f7" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+
+        <p class="tagline">Learn Smarter. Achieve More.</p>
+        <p class="subtitle">
+            Your Personal AI Study Companion. Make learning easier with smart notes, quizzes, instant answers and personalized study plans.
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+            <a href="home.html" class="btn btn-primary">
+                <span>Get Started</span>
+                <span>→</span>
+            </a>
+
+            <div class="secondary-buttons">
+                <a href="login.html" class="btn btn-secondary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                    </svg>
+                    <span>Login</span>
+                </a>
+
+                <a href="signup.html" class="btn btn-secondary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    <span>Sign Up</span>
+                </a>
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-about" onclick="openAbout()">
+                About Us
+            </button>
+        </div>
+    </div>
+
+    <!-- About Us Popup -->
+    <div class="modal-overlay" id="about-overlay" onclick="closeAbout()">
+        <div class="about-modal" onclick="event.stopPropagation()">
+            <img src="image/logo1.png" alt="AI Study Buddy" style="width:74px; height:74px; border-radius:50%; object-fit:cover; margin-bottom:10px;">
+            <h2>About AI Study Buddy</h2>
+            <p>
+                <strong>Learn Smarter. Achieve More.</strong> AI Study Buddy helps students learn easily using Artificial Intelligence by providing instant doubt clarification, subject-wise study notes, interactive MCQ quizzes, PDF summaries, and daily study schedules.
+            </p>
+            <button type="button" class="close-modal-btn" onclick="closeAbout()">Got It</button>
+        </div>
+    </div>
+
+    <script>
+        function openAbout() {
+            document.getElementById("about-overlay").classList.add("open");
+        }
+        function closeAbout() {
+            document.getElementById("about-overlay").classList.remove("open");
+        }
+    </script>
+
+</body>
+</html>

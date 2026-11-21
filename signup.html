@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Buddy | Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init({
+                publicKey: "AXPcJA9quNkMXKcC-",
+            });
+        })();
+    </script>
+
+    <style>
+        .auth-box {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(12px);
+            padding: 36px 28px;
+            border-radius: 24px;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            width: 100%;
+            max-width: 410px;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 12px 36px rgba(15, 23, 66, 0.38);
+            animation: fadeIn 0.45s ease;
+        }
+        .auth-logo {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 2.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 6px 18px rgba(108, 43, 217, 0.4);
+        }
+        .auth-box h2 {
+            margin-bottom: 6px;
+            font-size: 28px;
+            font-weight: 800;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+        .auth-sub {
+            font-size: 14px;
+            color: #f1f5f9;
+            margin-bottom: 20px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+        }
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.94);
+            font-size: 15.5px;
+            color: #0f1f4b;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .input-field:focus {
+            border-color: #6c2bd9;
+            box-shadow: 0 0 0 3px rgba(108, 43, 217, 0.28);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #6c2bd9 0%, #3b82f6 100%);
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(108, 43, 217, 0.45);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(108, 43, 217, 0.58);
+        }
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .link-text {
+            margin-top: 15px;
+            font-size: 15px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+        }
+        .link-text a {
+            color: #ddd6fe;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .link-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-box">
+        <img src="image/logo1.png" alt="AI Study Buddy Logo" class="auth-logo">
+        <h2>Create Account</h2>
+        <p class="auth-sub">Join AI Study Buddy and learn smarter every day</p>
+
+        <form onsubmit="handleSignUp(event)">
+            <input type="text" id="reg-name" class="input-field" placeholder="Full Name" required>
+            <input type="email" id="reg-email" class="input-field" placeholder="Email Address" required>
+            <input type="password" id="reg-pass" class="input-field" placeholder="Create Password" required>
+            <button type="submit" id="signup-btn" class="submit-btn">Sign Up</button>
+        </form>
+
+        <p class="link-text">Already have an account? <a href="login.html">Login here</a></p>
+        <p class="link-text"><a href="index.html" style="color:#ffffff; font-weight:500; text-decoration:underline;">← Back to Welcome</a></p>
+    </div>
+
+    <script>
+        function handleSignUp(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("reg-name").value.trim();
+            const email = document.getElementById("reg-email").value.trim();
+            const btn = document.getElementById("signup-btn");
+
+            btn.disabled = true;
+            btn.innerText = "Sending Welcome Email...";
+
+            localStorage.setItem("studyBuddyName", name);
+            localStorage.setItem("studyBuddyEmail", email);
+
+            const templateParams = {
+                to_name: name,
+                to_email: email
+            };
+
+            emailjs.send("service_9mbl43k", "template_tj9ijej", templateParams)
+                .then(function(response) {
+                    alert("Account created successfully! Welcome email sent to " + email);
+                    window.location.href = "home.html";
+                })
+                .catch(function(error) {
+                    console.error("EmailJS Error:", error);
+                    alert("Could not send email: " + (error.text || "Please check your internet connection."));
+                    btn.disabled = false;
+                    btn.innerText = "Sign Up";
+                });
+        }
+    </script>
+
+</body>
+</html>

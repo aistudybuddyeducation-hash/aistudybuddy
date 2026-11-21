@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Buddy | Home Dashboard</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+    <!-- =========================================
+         HERO & NAVIGATION (IMAGE 1)
+    ========================================== -->
+    <div class="hero-wrapper" id="top">
+        <div class="container">
+            <!-- Top Navigation Bar -->
+            <header class="navbar">
+                <a href="index.html" class="brand">
+                    <img src="image/logo1.png" alt="AI Study Buddy Logo" class="brand-logo">
+                    <span class="brand-text">AI Study Buddy</span>
+                </a>
+
+                <ul class="nav-links" id="nav-menu">
+                    <li><a href="#top" class="active" onclick="closeMenu()">🏠 Home</a></li>
+                    <li><a onclick="openAboutModal()">👤 About</a></li>
+                    <li><a href="#dashboard-features" onclick="closeMenu()">☆ Features</a></li>
+                    <li><a onclick="openContactModal()">✉️ Contact</a></li>
+                </ul>
+
+                <div class="nav-right-group">
+                    <button class="ai-status-pill" id="user-pill" onclick="openAccountModal()">✨ AI</button>
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+                </div>
+            </header>
+
+            <!-- Hero Split Layout -->
+            <div class="hero-grid">
+                <div>
+                    <div class="companion-pill">✨ Your Personal AI Study Companion</div>
+                    <h1 class="hero-title">
+                        AI Study
+                        <span>Buddy</span>
+                    </h1>
+                    <p class="hero-tagline">Learn Smarter. Achieve More.</p>
+                    <svg class="hero-underline" viewBox="0 0 280 12" fill="none">
+                        <path d="M4 9 C 90 2, 190 2, 276 9" stroke="#6d28d9" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                    <p class="hero-desc">
+                        Your personal AI study companion for notes, quizzes, doubts and more!
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#dashboard-features" class="btn-get-started">
+                            <span>🚀 Get Started</span>
+                            <span>→</span>
+                        </a>
+                        <button type="button" class="btn-watch-demo" onclick="openDemoModal()">
+                            <span>▶️</span>
+                            <span>Watch Demo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Mascot Illustration (Matches Image 1) -->
+                <div class="hero-art-box">
+                    <svg class="hero-mascot-svg" viewBox="0 0 500 390" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Soft Glow Backdrop -->
+                        <circle cx="290" cy="195" r="150" fill="url(#heroGlow)" opacity="0.65"/>
+                        <!-- Yellow Sticky Note: Small Steps Big Dreams -->
+                        <g transform="rotate(-11 115 155)">
+                            <rect x="65" y="105" width="95" height="92" rx="10" fill="#fef08a" stroke="#facc15" stroke-width="2"/>
+                            <text x="82" y="135" fill="#1e1b4b" font-size="14" font-weight="800">Small</text>
+                            <text x="84" y="154" fill="#1e1b4b" font-size="14" font-weight="800">Steps</text>
+                            <text x="88" y="173" fill="#1e1b4b" font-size="14" font-weight="800">Big</text>
+                            <text x="78" y="190" fill="#1e1b4b" font-size="14" font-weight="800">Dreams ❤️</text>
+                        </g>
+                        <!-- Glowing Lightbulb -->
+                        <circle cx="405" cy="95" r="34" fill="#fef9c3" opacity="0.85"/>
+                        <path d="M405 68 C391 68 382 78 382 90 C382 98 387 104 392 109 L394 118 L416 118 L418 109 C423 104 428 98 428 90 C428 78 419 68 405 68 Z" fill="#fde047" stroke="#eab308" stroke-width="2.5"/>
+                        <rect x="395" y="119" width="20" height="8" rx="3" fill="#64748b"/>
+                        <!-- Stack of Books Left -->
+                        <rect x="115" y="255" width="120" height="24" rx="6" fill="#60a5fa" stroke="#2563eb" stroke-width="2"/>
+                        <rect x="122" y="279" width="118" height="24" rx="6" fill="#a78bfa" stroke="#6d28d9" stroke-width="2"/>
+                        <rect x="110" y="303" width="126" height="26" rx="6" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+                        <!-- Cute AI Robot -->
+                        <rect x="235" y="110" width="125" height="96" rx="38" fill="#ffffff" stroke="#312e81" stroke-width="4"/>
+                        <rect x="250" y="126" width="95" height="64" rx="26" fill="#0f172a"/>
+                        <!-- Happy Glowing Eyes -->
+                        <path d="M268 156 Q278 142 288 156" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M308 156 Q318 142 328 156" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M291 168 Q298 175 305 168" stroke="#a78bfa" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- Headphones -->
+                        <rect x="220" y="138" width="16" height="40" rx="8" fill="#4f46e5"/>
+                        <rect x="359" y="138" width="16" height="40" rx="8" fill="#4f46e5"/>
+                        <!-- Graduation Cap -->
+                        <polygon points="298,66 226,96 298,122 370,96" fill="#1e1b4b"/>
+                        <rect x="262" y="102" width="72" height="16" rx="6" fill="#312e81"/>
+                        <line x1="238" y1="98" x2="238" y2="136" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="238" cy="138" r="5" fill="#facc15"/>
+                        <!-- Robot Body & Open Purple AI Book -->
+                        <rect x="248" y="210" width="100" height="86" rx="28" fill="#ffffff" stroke="#312e81" stroke-width="4"/>
+                        <path d="M235 232 L298 248 L361 232 L354 295 L298 310 L242 295 Z" fill="#7c3aed" stroke="#312e81" stroke-width="3"/>
+                        <text x="315" y="282" fill="#ffffff" font-size="18" font-weight="900">AI</text>
+                        <!-- Laptop on Right -->
+                        <polygon points="392,248 468,248 456,315 380,315" fill="#4f46e5" stroke="#1e1b4b" stroke-width="3"/>
+                        <rect x="364" y="315" width="96" height="12" rx="5" fill="#312e81"/>
+                        <defs>
+                            <radialGradient id="heroGlow">
+                                <stop offset="0%" stop-color="#c4b5fd"/>
+                                <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 4 Quick Highlight Cards Row (Image 1) -->
+            <div class="quick-cards-row">
+                <div class="quick-card" onclick="openTool('chat')">
+                    <div class="quick-icon" style="background:#ede9fe;">📘</div>
+                    <div class="quick-info">
+                        <h4>AI Powered Learning</h4>
+                        <p>Get instant and accurate answers.</p>
+                    </div>
+                    <span class="mini-arrow">→</span>
+                </div>
+
+                <div class="quick-card" onclick="openTool('planner')">
+                    <div class="quick-icon" style="background:#fce7f3;">🎯</div>
+                    <div class="quick-info">
+                        <h4>Personalized Study Plan</h4>
+                        <p>Plan your study schedule easily.</p>
+                    </div>
+                    <span class="mini-arrow">→</span>
+                </div>
+
+                <div class="quick-card" onclick="openTool('progress')">
+                    <div class="quick-icon" style="background:#e0f2fe;">📊</div>
+                    <div class="quick-info">
+                        <h4>Track Progress</h4>
+                        <p>Monitor your performance.</p>
+                    </div>
+                    <span class="mini-arrow">→</span>
+                </div>
+
+                <div class="quick-card" onclick="openTool('quiz')">
+                    <div class="quick-icon" style="background:#fef3c7;">🏆</div>
+                    <div class="quick-info">
+                        <h4>Ace Your Exams</h4>
+                        <p>Be confident and prepared.</p>
+                    </div>
+                    <span class="mini-arrow">→</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dream Big Wave Ribbon & Stats Bar (Image 1) -->
+        <div class="dream-stats-bar">
+            <div class="dream-wave-left">
+                <span>— Dream Big... Study Smart...! ♡ —</span>
+            </div>
+            <div class="stats-right">
+                <div class="stat-item">
+                    <span class="stat-icon">📖</span>
+                    <div>
+                        <strong>10K+</strong>
+                        <span>Students</span>
+                    </div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-icon">⭐</span>
+                    <div>
+                        <strong>50+</strong>
+                        <span>Features</span>
+                    </div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-icon">👥</span>
+                    <div>
+                        <strong>99%</strong>
+                        <span>Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         6-CARD AI STUDY DASHBOARD (IMAGE 2)
+    ========================================== -->
+    <section class="dashboard-section" id="dashboard-features">
+        <div class="container">
+            <div class="section-heading-wrap">
+                <h2>Smart AI Learning Dashboard</h2>
+                <p>Click any AI tool below to start studying, generating notes, practicing quizzes, or tracking goals</p>
+            </div>
+
+            <div class="tools-grid">
+                <!-- 1. AI Chat Assistant -->
+                <div class="tool-card card-chat" onclick="openTool('chat')">
+                    <div class="tool-left">
+                        <div class="tool-art" style="font-size:48px;">🤖</div>
+                        <div class="tool-text">
+                            <h3>AI Chat Assistant</h3>
+                            <p>Ask questions and clear doubts.</p>
+                        </div>
+                    </div>
+                    <span class="tool-arrow arrow-blue">→</span>
+                </div>
+
+                <!-- 2. Notes Generator -->
+                <div class="tool-card card-notes" onclick="openTool('notes')">
+                    <div class="tool-left">
+                        <div class="tool-art" style="font-size:48px;">📝</div>
+                        <div class="tool-text">
+                            <h3>Notes Generator</h3>
+                            <p>Create subject-wise notes.</p>
+                        </div>
+                    </div>
+                    <span class="tool-arrow arrow-purple">→</span>
+                </div>
+
+                <!-- 3. Quiz & Practice -->
+                <div class="tool-card card-quiz" onclick="openTool('quiz')">
+                    <div class="tool-left">
+                        <div class="tool-art" style="font-size:48px;">📋</div>
+                        <div class="tool-text">
+                            <h3>Quiz & Practice</h3>
+                            <p>Practice MCQs and questions.</p>
+                        </div>
+                    </div>
+                    <span class="tool-arrow arrow-green">→</span>
+                </div>
+
+                <!-- 4. Study Planner -->
+                <div class="tool-card card-planner" onclick="openTool('planner')">
+                    <div class="tool-left">
+                        <div class="tool-art" style="font-size:48px;">📅</div>
+                        <div class="tool-text">
+                            <h3>Study Planner</h3>
+                            <p>Plan your study schedule.</p>
+                        </div>
+                    </div>
+                    <span class="tool-arrow arrow-amber">→</span>
+                </div>
+
+                <!-- 5. PDF Summarizer -->
+                <div class="tool-card card-pdf" onclick="openTool('pdf')">
+                    <div class="tool-left">
+                        <div class="tool-art" style="font-size:48px;">📄</div>
+                        <div class="tool-text">
+                            <h3>PDF Summarizer</h3>
+                            <p>Convert PDFs into short summaries.</p>
+                        </div>
+                    </div>
+                    <span class="tool-arrow arrow-pink">→</span>
+                </div>
+
+                <!-- 6. Progress Tracker -->
+                <div class="tool-card card-progress" onclick="openTool('progress')">
+                    <div class="tool-left">
+                        <div class="tool-art" style="font-size:48px;">📈</div>
+                        <div class="tool-text">
+                            <h3>Progress Tracker</h3>
+                            <p>Track your learning progress.</p>
+                        </div>
+                    </div>
+                    <span class="tool-arrow arrow-cyan">→</span>
+                </div>
+            </div>
+
+            <!-- Additional Features from Project Brief -->
+            <div class="extra-tools-wrap">
+                <div class="extra-tools-title">✨ Quick Study Boosters & Exam Tools</div>
+                <div class="extra-pills">
+                    <button class="extra-pill-btn" onclick="openExtraTool('english')">🗣️ English Learning</button>
+                    <button class="extra-pill-btn" onclick="openExtraTool('subjects')">📚 Subject-wise Learning</button>
+                    <button class="extra-pill-btn" onclick="openExtraTool('exam')">🎓 Exam Preparation</button>
+                    <button class="extra-pill-btn" onclick="openExtraTool('flashcards')">🃏 Flashcards</button>
+                    <button class="extra-pill-btn" onclick="openExtraTool('important')">❓ Important Questions</button>
+                    <button class="extra-pill-btn" onclick="openTool('planner')">🎯 Daily Learning Goals</button>
+                </div>
+            </div>
+
+            <!-- Bottom Banner (Image 2) -->
+            <div class="bottom-trophy-bar">
+                <span>🏆</span>
+                <span>Dream Big... Study Smart...! 💜</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         INTERACTIVE MODAL WORKSPACE
+    ========================================== -->
+    <div class="modal-overlay" id="workspace-overlay" onclick="closeWorkspace()">
+        <div class="modal-box" id="workspace-content" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <script>
+        /* =========================================
+           STUDENT ACCOUNT & PROGRESS STATE
+        ========================================== */
+        function getStats() {
+            return JSON.parse(localStorage.getItem("studyBuddyStats") || '{"notes":2,"quizzes":1,"scoreTotal":80,"tasksDone":3}');
+        }
+
+        function saveStats(stats) {
+            localStorage.setItem("studyBuddyStats", JSON.stringify(stats));
+        }
+
+        function updateUserPill() {
+            const name = localStorage.getItem("studyBuddyName");
+            const pill = document.getElementById("user-pill");
+            if (name) {
+                pill.textContent = "✨ Hi, " + name.split(" ")[0];
+            } else {
+                pill.textContent = "✨ AI";
+            }
+        }
+
+        function toggleMenu() {
+            document.getElementById("nav-menu").classList.toggle("open");
+        }
+
+        function closeMenu() {
+            document.getElementById("nav-menu").classList.remove("open");
+        }
+
+        function openWorkspace(html) {
+            closeMenu();
+            document.getElementById("workspace-content").innerHTML = html;
+            document.getElementById("workspace-overlay").classList.add("open");
+        }
+
+        function closeWorkspace() {
+            document.getElementById("workspace-overlay").classList.remove("open");
+        }
+
+        /* =========================================
+           ACCOUNT / ABOUT / CONTACT / DEMO MODALS
+        ========================================== */
+        function openAccountModal() {
+            const name = localStorage.getItem("studyBuddyName");
+            const email = localStorage.getItem("studyBuddyEmail");
+            if (!name) {
+                window.location.href = "login.html";
+                return;
+            }
+            openWorkspace(`
+                <button class="modal-close" onclick="closeWorkspace()">×</button>
+                <h3 class="modal-header-title">Student Profile</h3>
+                <p class="modal-sub">Signed in to AI Study Buddy</p>
+                <p style="margin-bottom:16px; line-height:1.7;"><strong>Name:</strong> ${name}<br><strong>Email:</strong> ${email || "Student Account"}</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button class="tool-action-btn" onclick="openTool('progress')">View Learning Progress</button>
+                    <button class="tool-secondary-btn" onclick="logoutStudent()">Sign Out</button>
+                </div>
+            `);
+        }
+
+        function logoutStudent() {
+            localStorage.removeItem("studyBuddyName");
+            localStorage.removeItem("studyBuddyEmail");
+            updateUserPill();
+            closeWorkspace();
+            alert("Signed out successfully.");
+        }
+
+        function openAboutModal() {
+            openWorkspace(`
+                <button class="modal-close" onclick="closeWorkspace()">×</button>
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+                    <img src="image/logo1.png" alt="Logo" style="width:52px; height:52px; border-radius:50%;">
+                    <div>
+                        <h3 class="modal-header-title" style="margin:0;">About AI Study Buddy</h3>
+                        <small style="color:#6d28d9; font-weight:700;">Learn Smarter. Achieve More.</small>
+                    </div>
+                </div>
+                <p style="line-height:1.6; color:#334155; margin-bottom:12px;">
+                    <strong>Project Aim:</strong> To help students learn easily using Artificial Intelligence by providing instant doubt clarification, subject-wise study notes, interactive MCQ quizzes, PDF summaries, and personalized study schedules.
+                </p>
+                <div class="output-card">
+                    <h4>Core Modules Included</h4>
+                    <ul>
+                        <li><strong>AI Chat Assistant:</strong> Instant step-by-step doubt solving</li>
+                        <li><strong>Notes Generator & PDF Summarizer:</strong> Fast revision material</li>
+                        <li><strong>Quiz & Practice + Flashcards:</strong> Exam readiness & active recall</li>
+                        <li><strong>Study Planner & Progress Tracker:</strong> Daily goals & analytics</li>
+                    </ul>
+                </div>
+            `);
+        }
+
+        function openContactModal() {
+            const savedName = localStorage.getItem("studyBuddyName") || "";
+            const savedEmail = localStorage.getItem("studyBuddyEmail") || "";
+            openWorkspace(`
+                <button class="modal-close" onclick="closeWorkspace()">×</button>
+                <h3 class="modal-header-title">Contact AI Study Buddy</h3>
+                <p class="modal-sub">Have a question or feedback? Send us a message below.</p>
+                <form onsubmit="submitContactForm(event)">
+                    <input type="text" class="tool-input" placeholder="Your Name" value="${savedName}" required>
+                    <input type="email" class="tool-input" placeholder="Your Email" value="${savedEmail}" required>
+                    <textarea class="tool-textarea" rows="3" placeholder="How can we help you?" required></textarea>
+                    <button type="submit" class="tool-action-btn" style="width:100%;">Send Message</button>
+                </form>
+            `);
+        }
+
+        function submitContactForm(e) {
+            e.preventDefault();
+            alert("Thank you! Your message has been sent to Team AI Study Buddy (aistudybuddyeducation@gmail.com).");
+            closeWorkspace();
+        }
+
+        function openDemoModal() {
+            openWorkspace(`
+                <button class="modal-close" onclick="closeWorkspace()">×</button>
+                <h3 class="modal-header-title">▶️ Quick 3-Step Walkthrough</h3>
+                <p class="modal-sub">See how students use AI Study Buddy every day:</p>
+                <div class="output-card" style="margin-top:0; margin-bottom:12px;">
+                    <h4>1. Ask Any Doubt or Generate Notes</h4>
+                    <p>Open <strong>AI Chat Assistant</strong> for instant explanations or <strong>Notes Generator</strong> to create structured exam notes by subject.</p>
+                </div>
+                <div class="output-card" style="margin-bottom:12px;">
+                    <h4>2. Summarize Notes & Practice MCQs</h4>
+                    <p>Paste long chapters into <strong>PDF Summarizer</strong> and test yourself with <strong>Quiz & Practice</strong> or <strong>Flashcards</strong>.</p>
+                </div>
+                <div class="output-card" style="margin-bottom:16px;">
+                    <h4>3. Stay on Track</h4>
+                    <p>Organize daily tasks in <strong>Study Planner</strong> and watch your mastery grow inside <strong>Progress Tracker</strong>.</p>
+                </div>
+                <button class="tool-action-btn" style="width:100%;" onclick="openTool('chat')">Try AI Chat Assistant Now →</button>
+            `);
+        }
+
+        /* =========================================
+           MAIN 6 DASHBOARD TOOLS
+        ========================================== */
+        function openTool(toolName) {
+            if (toolName === "chat") {
+                openWorkspace(`
+                    <button class="modal-close" onclick="closeWorkspace()">×</button>
+                    <h3 class="modal-header-title">🤖 AI Chat Assistant</h3>
+                    <p class="modal-sub">Ask any academic question or tap a quick topic below:</p>
+                    <div class="prompt-chips">
+                        <button class="prompt-chip" onclick="askSampleChat('Explain Artificial Intelligence simply')">What is AI?</button>
+                        <button class="prompt-chip" onclick="askSampleChat('Explain Newton\\'s 3 Laws of Motion')">Newton's Laws</button>
+                        <button class="prompt-chip" onclick="askSampleChat('How to write a for loop in Python?')">Python Loops</button>
+                        <button class="prompt-chip" onclick="askSampleChat('Give me 5 exam study tips')">Exam Tips</button>
+                    </div>
+                    <div class="chat-window" id="chat-box">
+                        <div class="chat-msg ai">Hi! I'm your <strong>AI Study Buddy</strong>. Ask me any doubt in Science, Math, Coding, or English!</div>
+                    </div>
+                    <form onsubmit="sendChatQuestion(event)" style="display:flex; gap:8px;">
+                        <input type="text" id="chat-input" class="tool-input" style="margin-bottom:0;" placeholder="Type your doubt here..." required>
+                        <button type="submit" class="tool-action-btn">Ask</button>
+                    </form>
+                `);
+            } else if (toolName === "notes") {
+                openWorkspace(`
+                    <button class="modal-close" onclick="closeWorkspace()">×</button>
+                    <h3 class="modal-header-title">📝 AI Notes Generator</h3>
+                    <p class="modal-sub">Generate clean, structured subject-wise study notes in seconds.</p>
+                    <select id="note-subject" class="tool-select">
+                        <option value="Computer Science & AI">Computer Science & AI</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="English & Communication">English & Communication</option>
+                    </select>
+                    <input type="text" id="note-topic" class="tool-input" placeholder="Enter topic (e.g. Machine Learning, Thermodynamics, Algebra)" required>
+                    <button class="tool-action-btn" style="width:100%;" onclick="generateStudyNotes()">✨ Generate Study Notes</button>
+                    <div id="notes-output"></div>
+                `);
+            } else if (toolName === "quiz") {
+                startQuiz();
+            } else if (toolName === "planner") {
+                renderStudyPlanner();
+            } else if (toolName === "pdf") {
+                openWorkspace(`
+                    <button class="modal-close" onclick="closeWorkspace()">×</button>
+                    <h3 class="modal-header-title">📄 PDF & Text Summarizer</h3>
+                    <p class="modal-sub">Upload a study file (.txt/.pdf) or paste lengthy chapter notes to get key takeaways.</p>
+                    <input type="file" id="pdf-file-input" class="tool-input" accept=".txt,.pdf,.md" onchange="handleFileSelect(event)">
+                    <textarea id="pdf-text-input" class="tool-textarea" rows="5" placeholder="Paste your paragraph or chapter notes here..."></textarea>
+                    <button class="tool-action-btn" style="width:100%;" onclick="summarizeStudyText()">✨ Summarize into Short Notes</button>
+                    <div id="pdf-summary-output"></div>
+                `);
+            } else if (toolName === "progress") {
+                const stats = getStats();
+                const avgScore = stats.quizzes > 0 ? Math.round(stats.scoreTotal / stats.quizzes) : 0;
+                const goalPct = Math.min(100, (stats.notes + stats.quizzes + stats.tasksDone) * 10);
+                openWorkspace(`
+                    <button class="modal-close" onclick="closeWorkspace()">×</button>
+                    <h3 class="modal-header-title">📈 Learning Progress Tracker</h3>
+                    <p class="modal-sub">Your live study performance & daily goal completion</p>
+                    <div class="progress-stat-grid">
+                        <div class="p-stat-box"><strong>${stats.notes}</strong><span>Notes Generated</span></div>
+                        <div class="p-stat-box"><strong>${stats.quizzes}</strong><span>Quizzes Completed</span></div>
+                        <div class="p-stat-box"><strong>${avgScore}%</strong><span>Average Quiz Score</span></div>
+                        <div class="p-stat-box"><strong>${stats.tasksDone}</strong><span>Study Tasks Done</span></div>
+                    </div>
+                    <div style="font-size:14px; font-weight:700; color:#141946;">Daily Learning Goal Progress: ${goalPct}%</div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${goalPct}%;"></div></div>
+                    <button class="tool-secondary-btn" onclick="resetProgress()">Reset Stats</button>
+                `);
+            }
+        }
+
+        /* 1. AI Chat Assistant Logic */
+        function askSampleChat(q) {
+            document.getElementById("chat-input").value = q;
+            sendChatQuestion(new Event("submit"));
+        }
+
+        function sendChatQuestion(e) {
+            e.preventDefault();
+            const input = document.getElementById("chat-input");
+            const box = document.getElementById("chat-box");
+            const q = input.value.trim();
+            if (!q) return;
+
+            box.innerHTML += `<div class="chat-msg user">${q}</div>`;
+            input.value = "";
+            box.scrollTop = box.scrollHeight;
+
+            const lower = q.toLowerCase();
+            let reply = `Great question about <strong>"${q}"</strong>! Here is a clear breakdown:<br>1. <strong>Core Concept:</strong> Focus on the fundamental definition and why it is used.<br>2. <strong>Key Formula / Rule:</strong> Break the problem into smaller steps and verify units/inputs.<br>3. <strong>Exam Tip:</strong> Practice 2 solved examples right after reading the theory.`;
+
+            if (lower.includes("artificial intelligence") || lower.includes("what is ai")) {
+                reply = `<strong>Artificial Intelligence (AI)</strong> is the ability of computer systems to perform tasks that normally require human intelligence—such as learning from data (Machine Learning), understanding language, recognizing images, and solving problems.`;
+            } else if (lower.includes("newton")) {
+                reply = `<strong>Newton's 3 Laws of Motion:</strong><br>1. <strong>Inertia:</strong> An object stays at rest or uniform motion unless acted on by an external force.<br>2. <strong>F = ma:</strong> Force equals mass times acceleration.<br>3. <strong>Action-Reaction:</strong> Every action has an equal and opposite reaction.`;
+            } else if (lower.includes("python")) {
+                reply = `<strong>Python For Loop Example:</strong><br><code>for i in range(1, 6):<br>&nbsp;&nbsp;print("Study Step:", i)</code><br>It repeats a block of code cleanly for every item in a sequence.`;
+            } else if (lower.includes("exam") || lower.includes("tip")) {
+                reply = `<strong>5 Smart Exam Tips:</strong><br>1. Study in 25-minute Pomodoro blocks.<br>2. Use active recall with Flashcards instead of passive re-reading.<br>3. Solve past 5-year important questions.<br>4. Revise key formulas every morning.<br>5. Get 7–8 hours of sleep before exam day!`;
+            }
+
+            setTimeout(() => {
+                box.innerHTML += `<div class="chat-msg ai">${reply}</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 400);
+        }
+
+        /* 2. Notes Generator Logic */
+        function generateStudyNotes() {
+            const subject = document.getElementById("note-subject").value;
+            const topic = document.getElementById("note-topic").value.trim() || "Core Fundamentals";
+            const out = document.getElementById("notes-output");
+
+            const stats = getStats();
+            stats.notes += 1;
+            saveStats(stats);
+
+            out.innerHTML = `
+                <div class="output-card" id="generated-note-card">
+                    <h4>📘 ${subject} — ${topic}</h4>
+                    <p><strong>1. Overview:</strong> ${topic} is a foundational concept in ${subject} that explains how core principles apply to real-world problem solving.</p>
+                    <ul>
+                        <li><strong>Key Point A:</strong> Understand the primary definition, structure, and properties of ${topic}.</li>
+                        <li><strong>Key Point B:</strong> Identify common applications and step-by-step problem methods.</li>
+                        <li><strong>Exam Memory Hook:</strong> Summarize ${topic} in 3 keywords and test yourself with a 5-question quiz.</li>
+                    </ul>
+                    <button class="tool-secondary-btn" style="margin-top:10px;" onclick="copyGeneratedNotes()">📋 Copy Notes</button>
+                </div>
+            `;
+        }
+
+        function copyGeneratedNotes() {
+            const text = document.getElementById("generated-note-card").innerText;
+            navigator.clipboard.writeText(text).then(() => alert("Study notes copied to clipboard!"));
+        }
+
+        /* 3. Quiz & Practice Logic */
+        const quizQuestions = [
+            { q: "Which branch of AI enables computers to learn from data without being explicitly programmed?", opts: ["Machine Learning", "HTML Styling", "File Compression", "BIOS Setup"], ans: 0 },
+            { q: "What is the SI unit of Force?", opts: ["Joule", "Newton", "Watt", "Pascal"], ans: 1 },
+            { q: "Which Python keyword is used to define a function?", opts: ["func", "define", "def", "lambda_fn"], ans: 2 },
+            { q: "What is the most effective technique for long-term exam memory?", opts: ["Active Recall & Spaced Repetition", "Reading once without notes", "Skipping sleep", "Highlighting every word"], ans: 0 }
+        ];
+        let quizIdx = 0;
+        let quizScore = 0;
+
+        function startQuiz() {
+            quizIdx = 0;
+            quizScore = 0;
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            if (quizIdx >= quizQuestions.length) {
+                const pct = Math.round((quizScore / quizQuestions.length) * 100);
+                const stats = getStats();
+                stats.quizzes += 1;
+                stats.scoreTotal += pct;
+                saveStats(stats);
+
+                openWorkspace(`
+                    <button class="modal-close" onclick="closeWorkspace()">×</button>
+                    <div style="text-align:center; padding:14px 0;">
+                        <div style="font-size:52px; margin-bottom:10px;">🏆</div>
+                        <h3 class="modal-header-title">Quiz Completed!</h3>
+                        <p style="font-size:18px; font-weight:700; color:#6d28d9; margin:10px 0;">Score: ${quizScore} / ${quizQuestions.length} (${pct}%)</p>
+                        <p class="modal-sub">Your result has been saved to your Progress Tracker.</p>
+                        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                            <button class="tool-action-btn" onclick="startQuiz()">Practice Again</button>
+                            <button class="tool-secondary-btn" onclick="openTool('progress')">View Progress</button>
+                        </div>
+                    </div>
+                `);
+                return;
+            }
+
+            const item = quizQuestions[quizIdx];
+            const optsHTML = item.opts.map((opt, i) => `
+                <button class="quiz-option" id="qopt-${i}" onclick="checkQuizAnswer(${i})">${opt}</button>
+            `).join("");
+
+            openWorkspace(`
+                <button class="modal-close" onclick="closeWorkspace()">×</button>
+                <h3 class="modal-header-title">📋 Quiz & Practice</h3>
+                <p class="modal-sub">Question ${quizIdx + 1} of ${quizQuestions.length}</p>
+                <p style="font-size:16.5px; font-weight:700; color:#141946; margin-bottom:14px;">${item.q}</p>
+                <div id="quiz-options-list">${optsHTML}</div>
+            `);
+        }
+
+        function checkQuizAnswer(selected) {
+            const correct = quizQuestions[quizIdx].ans;
+            document.querySelectorAll(".quiz-option").forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === correct) btn.classList.add("correct");
+                else if (i === selected) btn.classList.add("wrong");
+            });
+            if (selected === correct) quizScore++;
+            setTimeout(() => {
+                quizIdx++;
+                renderQuizQuestion();
+            }, 850);
+        }
+
+        /* 4. Study Planner Logic */
+        function renderStudyPlanner() {
+            const tasks = JSON.parse(localStorage.getItem("studyBuddyTasks") || '[{"text":"Revise AI & Python Basics (45 mins)","done":true},{"text":"Solve 20 Physics Numericals (1 hr)","done":false}]');
+            const listHTML = tasks.map((t, i) => `
+                <div class="schedule-row ${t.done ? 'done' : ''}">
+                    <span style="font-size:14.5px; font-weight:600;">${t.text}</span>
+                    <div style="display:flex; gap:6px;">
+                        <button class="tool-secondary-btn" style="padding:5px 10px;" onclick="toggleStudyTask(${i})">${t.done ? 'Undo' : '✓ Done'}</button>
+                        <button class="tool-secondary-btn" style="padding:5px 10px;" onclick="removeStudyTask(${i})">×</button>
+                    </div>
+                </div>
+            `).join("");
+
+            openWorkspace(`
+                <button class="modal-close" onclick="closeWorkspace()">×</button>
+                <h3 class="modal-header-title">📅 Daily Study Planner & Goals</h3>
+                <p class="modal-sub">Organize your daily study schedule and mark goals complete</p>
+                <form onsubmit="addStudyTask(event)" style="display:flex; gap:8px; margin-bottom:14px;">
+                    <input type="text" id="new-task-input" class="tool-input" style="margin-bottom:0;" placeholder="e.g. Read Chemistry Ch. 2 (5:00 PM)" required>
+                    <button type="submit" class="tool-action-btn">Add</button>
+                </form>
+                <div>${listHTML || '<p style="color:#64748b;">No tasks scheduled yet. Add your first study goal above!</p>'}</div>
+            `);
+        }
+
+        function addStudyTask(e) {
+            e.preventDefault();
+            const val = document.getElementById("new-task-input").value.trim();
+            if (!val) return;
+            const tasks = JSON.parse(localStorage.getItem("studyBuddyTasks") || "[]");
+            tasks.unshift({ text: val, done: false });
+            localStorage.setItem("studyBuddyTasks", JSON.stringify(tasks));
+            renderStudyPlanner();
+        }
+
+        function toggleStudyTask(idx) {
+            const tasks = JSON.parse(localStorage.getItem("studyBuddyTasks") || "[]");
+            tasks[idx].done = !tasks[idx].done;
+            localStorage.setItem("studyBuddyTasks", JSON.stringify(tasks));
+            if (tasks[idx].done) {
+                const stats = getStats();
+                stats.tasksDone += 1;
+                saveStats(stats);
+            }
+            renderStudyPlanner();
+        }
+
+        function removeStudyTask(idx) {
+            const tasks = JSON.parse(localStorage.getItem("studyBuddyTasks") || "[]");
+            tasks.splice(idx, 1);
+            localStorage.setItem("studyBuddyTasks", JSON.stringify(tasks));
+            renderStudyPlanner();
+        }
+
+        /* 5. PDF Summarizer Logic */
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const raw = evt.target.result;
+                if (file.name.endsWith(".txt") || file.name.endsWith(".md")) {
+                    document.getElementById("pdf-text-input").value = raw.slice(0, 2500);
+                } else {
+                    document.getElementById("pdf-text-input").value = `Uploaded Document: ${file.name}\n\nKey Chapter Topics: Fundamental definitions, core system architecture, practical applications, and exam revision formulas.`;
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function summarizeStudyText() {
+            const text = document.getElementById("pdf-text-input").value.trim();
+            if (!text) {
+                alert("Please upload a file or paste some text to summarize!");
+                return;
+            }
+            const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length > 12);
+            const points = sentences.slice(0, 3);
+            const bullets = points.length
+                ? points.map(p => `<li>${p}.</li>`).join("")
+                : `<li>Core concept extracted and condensed for quick revision.</li>`;
+
+            document.getElementById("pdf-summary-output").innerHTML = `
+                <div class="output-card">
+                    <h4>✨ AI Short Summary</h4>
+                    <ul>${bullets}</ul>
+                    <p style="margin-top:8px; font-size:13px; color:#6d28d9;"><strong>Reduced by ~70%</strong> for fast exam revision.</p>
+                </div>
+            `;
+        }
+
+        function resetProgress() {
+            saveStats({ notes: 0, quizzes: 0, scoreTotal: 0, tasksDone: 0 });
+            openTool("progress");
+        }
+
+        /* =========================================
+           EXTRA STUDY BOOSTERS (FLASHCARDS, ETC.)
+        ========================================== */
+        const flashcardsData = [
+            { front: "What does CPU stand for?", back: "Central Processing Unit — the primary brain of a computer that executes instructions." },
+            { front: "What is Photosynthesis?", back: "The process by which green plants convert sunlight, CO₂, and water into glucose and oxygen." },
+            { front: "Define Machine Learning", back: "A subset of AI that builds mathematical models from sample data to make predictions." }
+        ];
+        let fcIndex = 0;
+        let fcFlipped = false;
+
+        function openExtraTool(type) {
+            if (type === "flashcards") {
+                fcIndex = 0;
+                fcFlipped = false;
+                renderFlashcard();
+            } else if (type === "english") {
+                openWorkspace(`
+                    <button class="modal-close" onclick="closeWorkspace()">×</button>
+                    <h3 class="modal-header-title">🗣️ English Learning & Vocabulary</h3>
+                    <p class="modal-sub">Daily words & grammar tips to boost speaking and writing</p>
+                    <div class="output-card">
+                        <h4>Word of the Day: Articulated</h4>
+                        <p><strong>Meaning:</strong> Expressed clearly and effectively.<br><strong>Example:</strong> "She articulated her project idea clearly during the presentation."</p>
+                    </div>
+                    <div class="output-card">
+                        <h4>Quick Grammar Fix</h4>
+                        <p>❌ <em>"He didn't went to college."</em><br>✅ <em>"He didn't go to college."</em> (Always use base verb after <strong>did/didn't</strong>.)</p>
+                    </div>
+                `);
+            } else if (type === "subjects") {
+                openWorkspace(`
+                    <button class="modal-close" onclick="closeWorkspace()">×</button>
+                    <h3 class="modal-header-title">📚 Subject-wise Learning Hub</h3>
+                    <p class="modal-sub">Pick a subject to jump straight into AI notes</p>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                        <button class="tool-secondary-btn" onclick="openTool('notes')">💻 Computer Science & AI</button>
+                        <button class="tool-secondary-btn" onclick="openTool('notes')">⚛️ Physics & Mechanics</button>
+                        <button class="tool-secondary-btn" onclick="openTool('notes')">🧪 Organic Chemistry</button>
+                        <button class="tool-secondary-btn" onclick="openTool('notes')">📐 Engineering Mathematics</button>
+                    </div>
+                `);
+            } else if (type === "exam" || type === "important") {
+                openWorkspace(`
+                    <button class="modal-close" onclick="closeWorkspace()">×</button>
+                    <h3 class="modal-header-title">🎓 Exam Preparation & Important Questions</h3>
+                    <p class="modal-sub">High-weightage revision questions for upcoming exams</p>
+                    <div class="output-card">
+                        <h4>Top Expected Questions</h4>
+                        <ul>
+                            <li><strong>Q1:</strong> Differentiate between Supervised and Unsupervised Learning with examples.</li>
+                            <li><strong>Q2:</strong> State and derive Newton's Second Law of Motion.</li>
+                            <li><strong>Q3:</strong> Explain time complexity and space complexity in algorithms.</li>
+                        </ul>
+                        <button class="tool-action-btn" style="margin-top:10px;" onclick="openTool('quiz')">Start Practice Quiz →</button>
+                    </div>
+                `);
+            }
+        }
+
+        function renderFlashcard() {
+            const card = flashcardsData[fcIndex];
+            openWorkspace(`
+                <button class="modal-close" onclick="closeWorkspace()">×</button>
+                <h3 class="modal-header-title">🃏 Interactive Flashcards</h3>
+                <p class="modal-sub">Tap the card below to flip between Question & Answer (${fcIndex + 1}/${flashcardsData.length})</p>
+                <div class="flashcard-box" onclick="flipFlashcard()">
+                    <small style="opacity:0.85; margin-bottom:8px;">${fcFlipped ? 'ANSWER' : 'QUESTION (TAP TO FLIP)'}</small>
+                    <h3 style="font-size:21px; line-height:1.4;">${fcFlipped ? card.back : card.front}</h3>
+                </div>
+                <div style="display:flex; justify-content:space-between; gap:10px;">
+                    <button class="tool-secondary-btn" onclick="nextFlashcard(-1)">← Previous</button>
+                    <button class="tool-action-btn" onclick="nextFlashcard(1)">Next Card →</button>
+                </div>
+            `);
+        }
+
+        function flipFlashcard() {
+            fcFlipped = !fcFlipped;
+            renderFlashcard();
+        }
+
+        function nextFlashcard(dir) {
+            fcIndex = (fcIndex + dir + flashcardsData.length) % flashcardsData.length;
+            fcFlipped = false;
+            renderFlashcard();
+        }
+
+        // Initialize on load
+        updateUserPill();
+    </script>
+</body>
+</html>

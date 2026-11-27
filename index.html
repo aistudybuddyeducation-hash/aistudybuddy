@@ -4,7 +4,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Study Buddy | Learn Smarter. Achieve More.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .viet-college-wrap {
+            margin: 10px auto 12px;
+            padding: 8px 18px;
+            display: inline-block;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1.5px solid rgba(124, 58, 237, 0.35);
+            box-shadow: 0 8px 22px rgba(79, 70, 229, 0.16);
+        }
+
+        .viet-college-name {
+            font-family: 'Montserrat', 'Poppins', sans-serif;
+            font-size: clamp(12.5px, 1.45vw, 16.5px);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #4338ca 0%, #7e22ce 55%, #be185d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.35;
+        }
+
+        .asb-credit-footer {
+            width: 100%;
+            margin-top: 32px;
+            padding: 15px 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-top: 1.5px solid rgba(124, 58, 237, 0.25);
+            color: #1e293b;
+            font-family: 'Poppins', Arial, sans-serif;
+            font-size: 13.5px;
+            line-height: 1.65;
+            box-sizing: border-box;
+        }
+
+        .asb-credit-footer .asb-credit-name {
+            font-family: 'Cinzel', Georgia, serif;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #6d28d9;
+        }
+
+        .asb-credit-footer .asb-credit-college {
+            font-family: 'Montserrat', 'Poppins', sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #1d4ed8;
+        }
+    </style>
 </head>
 <body>
 
@@ -22,6 +77,11 @@
         <svg class="curve-line" viewBox="0 0 240 14" fill="none">
             <path d="M6 11 C 75 2, 165 2, 234 11" stroke="#a855f7" stroke-width="4" stroke-linecap="round"/>
         </svg>
+
+        <!-- College Name Right Below AI Study Buddy -->
+        <div class="viet-college-wrap">
+            <div class="viet-college-name">VISAKHA INSTITUTE OF ENGINEERING &amp; TECHNOLOGY</div>
+        </div>
 
         <p class="tagline">Learn Smarter. Achieve More.</p>
         <p class="subtitle">
@@ -56,6 +116,10 @@
             </button>
         </div>
     </div>
+
+    <footer class="asb-credit-footer">
+        This website is designed and developed by <span class="asb-credit-name">DEEPIKA</span> from <span class="asb-credit-college">VISAKHA INSTITUTE OF ENGINEERING &amp; TECHNOLOGY</span>.
+    </footer>
 
     <!-- About Us Popup -->
     <div class="modal-overlay" id="about-overlay" onclick="closeAbout()">

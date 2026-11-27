@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Study Buddy | Sign Up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
     <!-- EmailJS SDK -->
@@ -29,6 +32,8 @@
             color: #ffffff;
             box-shadow: 0 12px 36px rgba(15, 23, 66, 0.38);
             animation: fadeIn 0.45s ease;
+            margin: auto 16px;
+            box-sizing: border-box;
         }
         .auth-logo {
             width: 82px;
@@ -62,6 +67,7 @@
             color: #0f1f4b;
             outline: none;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            box-sizing: border-box;
         }
         .input-field:focus {
             border-color: #6c2bd9;
@@ -102,6 +108,32 @@
         .link-text a:hover {
             text-decoration: underline;
         }
+        .asb-credit-footer {
+            width: 100%;
+            margin-top: 32px;
+            padding: 15px 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-top: 1.5px solid rgba(124, 58, 237, 0.25);
+            color: #1e293b;
+            font-family: 'Poppins', Arial, sans-serif;
+            font-size: 13.5px;
+            line-height: 1.65;
+            box-sizing: border-box;
+        }
+        .asb-credit-footer .asb-credit-name {
+            font-family: 'Cinzel', Georgia, serif;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #6d28d9;
+        }
+        .asb-credit-footer .asb-credit-college {
+            font-family: 'Montserrat', 'Poppins', sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #1d4ed8;
+        }
     </style>
 </head>
 <body>
@@ -121,6 +153,10 @@
         <p class="link-text">Already have an account? <a href="login.html">Login here</a></p>
         <p class="link-text"><a href="index.html" style="color:#ffffff; font-weight:500; text-decoration:underline;">← Back to Welcome</a></p>
     </div>
+
+    <footer class="asb-credit-footer">
+        This website is designed and developed by <span class="asb-credit-name">DEEPIKA</span> from <span class="asb-credit-college">VISAKHA INSTITUTE OF ENGINEERING &amp; TECHNOLOGY</span>.
+    </footer>
 
     <script>
         function handleSignUp(event) {
